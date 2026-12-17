@@ -91,7 +91,7 @@ export default function Motion() {
             tl.fromTo(
               headerEl,
               { yPercent: -100 },
-              { yPercent: 0, duration: 1.1 * durScale, ease: 'power4.out', clearProps: 'transform' },
+              { yPercent: 0, duration: 0.85 * durScale, ease: 'power3.out', clearProps: 'transform' },
               0
             );
           }
@@ -100,8 +100,8 @@ export default function Motion() {
             tl.fromTo(
               headerRule,
               { scaleX: 0 },
-              { scaleX: 1, duration: 1.2 * durScale, ease: 'power3.inOut' },
-              0.1
+              { scaleX: 1, duration: 0.95 * durScale, ease: 'power3.inOut' },
+              0.08
             );
           }
 
@@ -111,23 +111,23 @@ export default function Motion() {
                 tl.fromTo(
                   el,
                   { opacity: 0 },
-                  { opacity: 1, duration: 0.9, ease: 'power2.out' },
-                  0.1
+                  { opacity: 1, duration: 0.7, ease: 'power2.out' },
+                  0.05
                 );
               } else {
                 const words = splitWords(el);
                 if (words.length > 0) {
                   tl.fromTo(
                     words,
-                    { yPercent: 115 },
+                    { yPercent: 108 },
                     {
                       yPercent: 0,
-                      duration: 1.8 * durScale,
-                      stagger: 0.08,
+                      duration: 1.15 * durScale,
+                      stagger: 0.045,
                       ease: 'power4.out',
                       clearProps: 'transform',
                     },
-                    0.15
+                    0.06
                   );
                 }
               }
@@ -138,15 +138,15 @@ export default function Motion() {
             heroFadeEls.forEach((el, idx) => {
               tl.fromTo(
                 el,
-                { y: lite ? 0 : 28, opacity: 0 },
+                { y: lite ? 0 : 22, opacity: 0 },
                 {
                   y: 0,
                   opacity: 1,
-                  duration: lite ? 0.9 : 1.2 * durScale,
-                  ease: 'power4.out',
+                  duration: lite ? 0.7 : 0.9 * durScale,
+                  ease: 'power3.out',
                   clearProps: 'transform',
                 },
-                lite ? 0.15 + idx * 0.1 : 0.7 + idx * 0.2
+                lite ? 0.1 + idx * 0.08 : 0.28 + idx * 0.12
               );
             });
           }
@@ -154,8 +154,8 @@ export default function Motion() {
           if (isHomeHero && activeHeroRev && !lite) {
             tl.fromTo(
               activeHeroRev,
-              { scale: 1.15 },
-              { scale: 1, duration: 3.0, ease: 'power3.out' },
+              { scale: 1.09 },
+              { scale: 1, duration: 2.1, ease: 'power2.out' },
               0
             );
           }
@@ -458,8 +458,8 @@ export default function Motion() {
     safe('lenis', () => {
       if (lite) return;
       lenis = new Lenis({
-        lerp: 0.06,
-        wheelMultiplier: 0.5,
+        lerp: 0.08,
+        wheelMultiplier: 0.85,
         smoothWheel: true,
         touchMultiplier: 1.1,
         syncTouch: false,
@@ -475,14 +475,19 @@ export default function Motion() {
     // Run scroll animations immediately at mount
     setupScrollAnimations();
 
-    // Hero opening waits only for site:ready (or 4s fallback)
-    if (window.__grgSiteReady) {
+    // Run hero opening right away unless arriving via page transition cover
+    const hasPtCover = document.documentElement.classList.contains('pt-cover');
+    if (window.__grgSiteReady || !hasPtCover) {
+      if (!window.__grgSiteReady) {
+        window.__grgSiteReady = true;
+        window.dispatchEvent(new CustomEvent('site:ready'));
+      }
       runHeroOpening();
     } else {
       const onReady = () => runHeroOpening();
       window.addEventListener('site:ready', onReady, { once: true });
       cleanups.push(() => window.removeEventListener('site:ready', onReady));
-      heroFallbackTimer = setTimeout(runHeroOpening, 4000);
+      heroFallbackTimer = setTimeout(runHeroOpening, 2500);
     }
 
     // Stop / start Lenis on modals/chat/menu

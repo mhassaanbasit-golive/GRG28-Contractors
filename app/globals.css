@@ -1744,52 +1744,7 @@ p {
   }
 }
 
-/* Intro & Page Transition (8.8 & 8.9) */
-#intro {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  background: var(--navy);
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-html.show-intro #intro {
-  display: flex;
-}
-
-.intro-words {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  padding: 0 24px;
-  text-align: center;
-}
-
-.iw {
-  display: inline-block;
-  overflow: hidden;
-  padding: 0 0.15em;
-  font-family: var(--font-display), "Arial Narrow", Impact, sans-serif;
-  font-weight: 900;
-  font-size: clamp(2.5rem, 11vw, 9rem);
-  color: var(--white);
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.iw > span {
-  display: inline-block;
-}
-
-.iw-dot {
-  color: var(--orange);
-}
-
+/* Page Transition (8.9) */
 #page-transition {
   position: fixed;
   inset: 0;
@@ -1912,7 +1867,6 @@ html.motion-failed [data-split] {
   clip-path: none !important;
 }
 
-html.motion-failed #intro,
 html.motion-failed .pt-panel,
 html.motion-failed .pt-dots {
   display: none !important;

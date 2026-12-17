@@ -8,7 +8,6 @@ import { globalSchema } from '@/lib/schema';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
-import Intro from '@/components/Intro';
 import PageTransition from '@/components/PageTransition';
 import CookieBanner from '@/components/CookieBanner';
 import OfferModal from '@/components/OfferModal';
@@ -64,12 +63,11 @@ const HEAD_BOOT_SCRIPT = `(function(){
   h.classList.add('js');
   try{
     if(sessionStorage.getItem('grg_pt')==='1'){ h.classList.add('pt-cover'); }
-    else if(!sessionStorage.getItem('grg_intro') || /[?&]intro=1/.test(location.search)){ h.classList.add('show-intro'); }
   }catch(e){}
   setTimeout(function(){ if(!window.__grgMotionReady){ h.classList.add('motion-failed'); } }, 5000);
 })();`;
 
-const NOSCRIPT_CSS = `.reveal,[data-reveal],[data-stagger]>*,[data-split],[data-hero],[data-image-reveal],.tf-word{opacity:1!important;transform:none!important;clip-path:none!important} #intro,#page-transition{display:none!important}`;
+const NOSCRIPT_CSS = `.reveal,[data-reveal],[data-stagger]>*,[data-split],[data-hero],[data-image-reveal],.tf-word{opacity:1!important;transform:none!important;clip-path:none!important} #page-transition{display:none!important}`;
 
 export default function RootLayout({ children }) {
   const schemaData = globalSchema();
@@ -95,7 +93,6 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <Motion />
-        <Intro />
         <PageTransition />
         <CookieBanner />
         <OfferModal />
