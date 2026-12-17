@@ -70,11 +70,16 @@ export async function POST(req) {
     messages,
   };
 
-  await deliverLead('chat', normalized);
+  const delivery = await deliverLead('chat', normalized);
   console.info('[GRG lead]', 'chat', {
     reason: normalized.reason,
     messages: messages.length,
+    delivered: delivery.delivered,
   });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({
+    ok: true,
+    delivered: delivery.delivered,
+    ...(delivery.delivered ? {} : { deliveryReason: delivery.reason }),
+  });
 }

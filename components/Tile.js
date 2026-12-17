@@ -31,9 +31,13 @@ export default function Tile({
           </p>
         )}
         {description && (
-          <p className="desc text-small" style={{ color: 'rgba(255,255,255,0.82)' }}>
-            {description}
-          </p>
+          <div className="desc-wrap">
+            <div className="desc-inner">
+              <p className="desc text-small" style={{ color: 'rgba(255,255,255,0.84)' }}>
+                {description}
+              </p>
+            </div>
+          </div>
         )}
       </div>
     </a>

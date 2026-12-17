@@ -1,4 +1,4 @@
-import { ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 import { FAQ_ITEMS } from '@/data/faq';
 import { getImage } from '@/data/images';
@@ -42,12 +42,12 @@ export default function SteelErectionPage() {
       />
 
       {/* Hero */}
-      <section className="inner-hero" aria-labelledby="steel-h1">
+      <section className="inner-hero is-tall" aria-labelledby="steel-h1">
         <div className="hero-bg">
           <SiteImage imageKey="hangar-clearspan" sizes="100vw" eager />
         </div>
-        <div className="container inner-hero-body">
-          <div style={{ display: 'grid', gap: '16px', maxWidth: '720px' }}>
+        <div className="container inner-hero-body is-centered">
+          <div style={{ display: 'grid', gap: '14px' }}>
             <h1 id="steel-h1" data-hero-split="" suppressHydrationWarning>
               Commercial and industrial steel erection.
             </h1>
@@ -55,16 +55,6 @@ export default function SteelErectionPage() {
               Pre-engineered metal buildings, hangars, cold storage, self-storage, and structural
               steel. We erect it, enclose it, and insulate it.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '4px' }} data-hero="">
-              <a href="/contact/#quote" className="btn btn-primary">
-                <span>Get a Quote</span>
-                <ArrowUpRight className="btn-arrow" aria-hidden="true" />
-              </a>
-              <a href={COMPANY.phones.primary.href} className="btn btn-outline">
-                <Phone size={15} aria-hidden="true" />
-                <span>Call {COMPANY.phones.primary.display}</span>
-              </a>
-            </div>
           </div>
         </div>
       </section>

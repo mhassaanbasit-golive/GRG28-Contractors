@@ -47,7 +47,7 @@ export async function POST(req) {
   }
   recentMap.set(dedupeKey, now);
 
-  await deliverLead('survey', {
+  const delivery = await deliverLead('survey', {
     sessionId: data?.sessionId || '',
     visitor,
     firstTime: data?.firstTime || '',
@@ -60,7 +60,12 @@ export async function POST(req) {
   console.info('[GRG lead]', 'survey', {
     reason: 'survey',
     messages: count,
+    delivered: delivery.delivered,
   });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({
+    ok: true,
+    delivered: delivery.delivered,
+    ...(delivery.delivered ? {} : { deliveryReason: delivery.reason }),
+  });
 }

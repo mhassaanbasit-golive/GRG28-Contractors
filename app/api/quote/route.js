@@ -42,7 +42,7 @@ export async function POST(req) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  await deliverLead('quote', {
+  const delivery = await deliverLead('quote', {
     name,
     email,
     phone,
@@ -55,7 +55,12 @@ export async function POST(req) {
   console.info('[GRG lead]', 'quote', {
     reason: typeof data.source === 'string' ? data.source : 'quote',
     messages: 1,
+    delivered: delivery.delivered,
   });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({
+    ok: true,
+    delivered: delivery.delivered,
+    ...(delivery.delivered ? {} : { deliveryReason: delivery.reason }),
+  });
 }

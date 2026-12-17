@@ -839,10 +839,22 @@ p {
   transition: width 0.8s var(--ease-out);
 }
 
+.tile .desc-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s var(--ease-out);
+}
+
+.tile .desc-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 .tile .desc {
+  padding-top: 4px;
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.8s var(--ease-out) 0.2s, transform 0.8s var(--ease-out) 0.2s;
+  transform: translateY(10px);
+  transition: opacity 0.65s var(--ease-out) 0.1s, transform 0.65s var(--ease-out) 0.1s;
 }
 
 .tile .arrow {
@@ -860,6 +872,11 @@ p {
   .tile:hover .wipe,
   .tile:focus-visible .wipe {
     clip-path: inset(0);
+  }
+
+  .tile:hover .desc-wrap,
+  .tile:focus-visible .desc-wrap {
+    grid-template-rows: 1fr;
   }
 
   .tile:hover .desc,
@@ -889,8 +906,11 @@ p {
   .tile .wipe {
     display: none;
   }
+  .tile .desc-wrap {
+    grid-template-rows: 0fr;
+  }
   .tile .desc {
-    opacity: 1;
+    opacity: 0;
     transform: none;
   }
   .tile .arrow {
@@ -1031,28 +1051,31 @@ p {
 /* Inner Hero */
 .inner-hero {
   position: relative;
-  min-height: clamp(340px, 46vh, 520px);
+  min-height: clamp(380px, 52vh, 560px);
   height: auto;
   overflow: hidden;
   background: var(--ink);
   color: var(--white);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .inner-hero.is-full {
   min-height: max(500px, calc(100svh - var(--header-h)));
   height: auto;
+  align-items: flex-end;
 }
 
 .inner-hero.is-tall {
-  min-height: max(360px, 60vh);
+  min-height: max(420px, 58vh);
   height: auto;
+  align-items: center;
 }
 
 .inner-hero.is-contact {
-  min-height: max(360px, 56vh);
+  min-height: max(400px, 56vh);
   height: auto;
+  align-items: flex-end;
 }
 
 .inner-hero .hero-bg {
@@ -1081,8 +1104,8 @@ p {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-bottom: clamp(32px, 5vw, 56px);
-  padding-top: clamp(28px, 5vw, 48px);
+  padding-bottom: clamp(36px, 5vw, 56px);
+  padding-top: clamp(36px, 5vw, 56px);
 }
 
 .inner-hero-body.is-centered {
@@ -2008,7 +2031,7 @@ html.motion-failed .pt-dots {
   }
 
   .inner-hero {
-    min-height: 280px;
+    min-height: 360px;
     height: auto;
   }
 
@@ -2017,9 +2040,13 @@ html.motion-failed .pt-dots {
     height: auto;
   }
 
-  .inner-hero.is-tall,
+  .inner-hero.is-tall {
+    min-height: 400px;
+    height: auto;
+  }
+
   .inner-hero.is-contact {
-    min-height: 320px;
+    min-height: 340px;
     height: auto;
   }
 
