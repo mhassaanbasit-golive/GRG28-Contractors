@@ -1,0 +1,6 @@
+{
+  "name": "GRG 28 Contractors",
+  "description": "Family-run steel erectors and general contractors in Colorado Springs, CO. Metal buildings, hangars, structural steel, and remodeling in more than 30 states.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
