@@ -161,8 +161,9 @@ export default function ChatScreen({
   useEffect(() => {
     const ta = textareaRef.current;
     if (!ta) return;
+    const maxH = typeof window !== 'undefined' && window.innerWidth <= 640 ? 92 : 120;
     ta.style.height = 'auto';
-    ta.style.height = `${Math.min(ta.scrollHeight, 130)}px`;
+    ta.style.height = `${Math.min(Math.max(ta.scrollHeight, 24), maxH)}px`;
   }, [input, interimText]);
 
   useEffect(() => {
@@ -383,7 +384,17 @@ export default function ChatScreen({
   };
 
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+    <div
+      style={{
+        flex: 1,
+        minHeight: 0,
+        minWidth: 0,
+        width: '100%',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
       <div
         ref={logRef}
         className="grg-chat-log"
@@ -497,10 +508,19 @@ export default function ChatScreen({
             maxLength={1000}
             value={input}
             disabled={streaming}
-            placeholder="Ask about steel erection, remodeling, or a quote"
+            placeholder="Ask a question..."
             aria-label="Message"
             className="grg-chat-textarea"
             onChange={(e) => setInput(e.target.value)}
+            onFocus={() => {
+              const scrollBottom = () => {
+                if (logRef.current) {
+                  logRef.current.scrollTop = logRef.current.scrollHeight;
+                }
+              };
+              setTimeout(scrollBottom, 120);
+              setTimeout(scrollBottom, 300);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();

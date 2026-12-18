@@ -43,6 +43,7 @@ function restoreSplitWords() {
 export default function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.remove('motion-failed');
 
     const { reduced, full, lite } = getMotion();
     const mobile = window.matchMedia('(max-width: 900px)').matches;

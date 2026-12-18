@@ -64,7 +64,7 @@ const HEAD_BOOT_SCRIPT = `(function(){
   try{
     if(sessionStorage.getItem('grg_pt')==='1'){ h.classList.add('pt-cover'); }
   }catch(e){}
-  setTimeout(function(){ if(!window.__grgMotionReady){ h.classList.add('motion-failed'); } }, 5000);
+  setTimeout(function(){ if(!window.__grgMotionReady){ h.classList.add('motion-failed'); } }, 20000);
 })();`;
 
 const NOSCRIPT_CSS = `.reveal,[data-reveal],[data-stagger]>*,[data-split],[data-hero],[data-image-reveal],.tf-word{opacity:1!important;transform:none!important;clip-path:none!important} #page-transition{display:none!important}`;

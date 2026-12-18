@@ -48,8 +48,14 @@
 
 .grg-chat-overlay {
   position: fixed;
-  inset: 0;
+  top: var(--vvt, 0px);
+  left: 0;
+  right: 0;
+  bottom: auto;
+  width: 100%;
+  max-width: 100vw;
   height: var(--vvh, 100dvh);
+  overflow: hidden;
   z-index: 9000;
   display: flex;
   flex-direction: column;
@@ -57,7 +63,7 @@
   background: #FFFFFF;
   color: var(--ink, #131313);
   overscroll-behavior: none;
-  animation: grgChatFadeIn 0.6s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  animation: grgChatFadeIn 0.45s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
 }
 
 .grg-chat-overlay.is-welcome {
@@ -83,6 +89,8 @@
 .grg-chat-body {
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -382,6 +390,7 @@
   margin: 0 auto;
   overflow: hidden;
   padding: 6px 0;
+  flex-shrink: 0;
 }
 
 .grg-chat-marquee-track {
@@ -406,6 +415,7 @@
   overflow-x: auto;
   min-height: 40px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .grg-chat-chip {
@@ -432,41 +442,55 @@
   padding: 8px 18px calc(env(safe-area-inset-bottom) + 8px);
   display: grid;
   gap: 6px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: #FFFFFF;
 }
 
 .grg-chat-composer {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
   border: 1px solid var(--line, #E5E7EB);
-  border-radius: 24px;
-  padding: 6px 8px 6px 14px;
+  border-radius: 26px;
+  padding: 5px 6px 5px 16px;
   background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.grg-chat-composer:focus-within {
+  border-color: var(--orange, #FF8731);
 }
 
 .grg-chat-textarea {
   flex: 1 1 auto;
-  min-height: 36px;
-  max-height: 130px;
+  min-width: 0;
+  height: 24px;
+  min-height: 24px;
+  max-height: 120px;
   border: 0;
   outline: none;
   resize: none;
   background: transparent;
   font-size: 15px;
-  line-height: 1.45;
-  padding: 6px 0;
+  line-height: 24px;
+  padding: 0;
+  margin: 0;
   color: var(--ink, #131313);
+  overflow-y: auto;
 }
 
 .grg-chat-send-btn {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  align-self: flex-end;
   cursor: pointer;
   background: #E5E7EB;
   color: var(--slate, #4A525A);
@@ -480,8 +504,8 @@
 }
 
 .grg-chat-mic-btn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 0;
   background: transparent;
@@ -490,8 +514,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  align-self: flex-end;
   cursor: pointer;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .grg-chat-mic-btn.is-listening {
@@ -520,11 +545,35 @@
     height: 40px;
   }
   .grg-chat-header {
-    height: 56px;
-    padding: 0 12px;
+    height: 52px;
+    padding: 0 10px;
   }
   .grg-chat-footer {
-    height: 40px;
+    height: 36px;
+    font-size: 11px;
+  }
+  .grg-chat-log {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .grg-chat-marquee-wrap {
+    padding: 4px 0;
+  }
+  .grg-chat-chips-row {
+    padding: 4px 12px;
+    min-height: 36px;
+  }
+  .grg-chat-chip {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .grg-chat-composer-wrap {
+    padding: 6px 12px calc(env(safe-area-inset-bottom) + 6px);
+  }
+  .grg-chat-composer {
+    min-height: 46px;
+    padding: 4px 5px 4px 14px;
+    gap: 4px;
   }
   .grg-chat-cursor {
     width: 2px;
@@ -542,14 +591,40 @@
   }
   .grg-chat-textarea {
     font-size: 16px;
+    line-height: 24px;
+    max-height: 92px;
   }
+  .grg-chat-bubble-user,
   .grg-chat-bubble-bot {
-    max-width: 86%;
+    max-width: 88%;
+    padding: 11px 14px;
+    font-size: 14px;
   }
   .grg-chat-send-btn {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
+  .grg-chat-mic-btn {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 2px;
+  }
+  .grg-chat-form-wrap {
+    padding: 16px 16px 24px;
+  }
+}
+
+html[data-chat-kb="open"] .grg-chat-footer,
+html[data-chat-kb="open"] .grg-chat-marquee-wrap {
+  display: none;
+}
+
+html[data-chat-kb="open"] .grg-chat-header {
+  height: 46px;
+}
+
+html[data-chat-kb="open"] .grg-chat-composer-wrap {
+  padding-bottom: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {

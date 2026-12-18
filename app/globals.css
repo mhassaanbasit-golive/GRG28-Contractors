@@ -1750,32 +1750,71 @@ p {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .pt-panel {
   position: absolute;
   inset: 0;
   background: var(--navy);
-  transform: translateY(100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
 }
 
+.pt-panel.is-entering {
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.56s var(--ease-inout);
+  pointer-events: auto;
+}
+
+.pt-panel.is-covered,
 html.pt-cover .pt-panel {
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   transition: none;
+  pointer-events: auto;
+}
+
+.pt-panel.is-leaving {
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.64s var(--ease-inout);
+  pointer-events: none;
+}
+
+.pt-panel.is-lite.is-entering,
+.pt-panel.is-lite.is-leaving {
+  transition-duration: 0.24s;
 }
 
 .pt-dots {
-  position: absolute;
-  inset: 0;
   display: flex;
   gap: 14px;
   align-items: center;
   justify-content: center;
   opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.28s var(--ease-out);
 }
 
-html.pt-cover .pt-dots {
+.pt-panel.is-entering .pt-dots {
   opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.14s;
+}
+
+.pt-panel.is-covered .pt-dots,
+html.pt-cover .pt-panel .pt-dots {
+  opacity: 1;
+  transform: translateY(0);
+  transition: none;
+}
+
+.pt-panel.is-leaving .pt-dots {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .pt-dots i {
@@ -1784,6 +1823,25 @@ html.pt-cover .pt-dots {
   border-radius: 50%;
   background: var(--orange);
   display: block;
+}
+
+.pt-panel.is-entering .pt-dots i,
+.pt-panel.is-covered .pt-dots i,
+html.pt-cover .pt-panel .pt-dots i {
+  animation: ptDotPulse 0.9s ease-in-out infinite;
+}
+
+.pt-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pt-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ptDotPulse {
+  0%, 100% { transform: scale(0.75); opacity: 0.55; }
+  50% { transform: scale(1.1); opacity: 1; }
 }
 
 /* Cookie Banner & Offer Modal */

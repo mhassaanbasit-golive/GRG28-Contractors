@@ -136,39 +136,79 @@ export default function ChatOverlay() {
     return () => window.removeEventListener('chat:open', onOpen);
   }, []);
 
-  // Scroll lock, #main aria-hidden, data-chat-open, visualViewport --vvh
+  // Scroll lock, #main aria-hidden, data-chat-open, visualViewport --vvh/--vvt & keyboard state
   useEffect(() => {
     const html = document.documentElement;
+    const body = document.body;
     const mainEl = document.getElementById('main');
 
     if (state.isOpen) {
+      const savedScrollY = window.scrollY || window.pageYOffset || 0;
+      const baseInnerHeight = window.innerHeight;
+
       html.dataset.chatOpen = 'true';
       html.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
+      body.style.overflow = 'hidden';
+      body.style.position = 'fixed';
+      body.style.top = `-${savedScrollY}px`;
+      body.style.left = '0';
+      body.style.right = '0';
+      body.style.width = '100%';
       if (mainEl) mainEl.setAttribute('aria-hidden', 'true');
 
-      const updateVvh = () => {
-        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const updateViewport = () => {
+        const vv = window.visualViewport;
+        const h = vv ? vv.height : window.innerHeight;
+        const top = vv ? vv.offsetTop : 0;
         html.style.setProperty('--vvh', `${Math.round(h)}px`);
+        html.style.setProperty('--vvt', `${Math.max(0, Math.round(top))}px`);
+        const kbOpen =
+          vv && window.innerWidth <= 900
+            ? baseInnerHeight - vv.height > 120 || h < 500
+            : false;
+        if (kbOpen) {
+          html.dataset.chatKb = 'open';
+        } else {
+          delete html.dataset.chatKb;
+        }
       };
-      updateVvh();
-      window.visualViewport?.addEventListener('resize', updateVvh);
-      window.addEventListener('resize', updateVvh);
+      updateViewport();
+      window.visualViewport?.addEventListener('resize', updateViewport);
+      window.visualViewport?.addEventListener('scroll', updateViewport);
+      window.addEventListener('resize', updateViewport);
 
       return () => {
-        window.visualViewport?.removeEventListener('resize', updateVvh);
-        window.removeEventListener('resize', updateVvh);
+        window.visualViewport?.removeEventListener('resize', updateViewport);
+        window.visualViewport?.removeEventListener('scroll', updateViewport);
+        window.removeEventListener('resize', updateViewport);
         delete html.dataset.chatOpen;
+        delete html.dataset.chatKb;
         html.style.overflow = '';
-        document.body.style.overflow = '';
+        body.style.overflow = '';
+        body.style.position = '';
+        body.style.top = '';
+        body.style.left = '';
+        body.style.right = '';
+        body.style.width = '';
         html.style.removeProperty('--vvh');
+        html.style.removeProperty('--vvt');
         if (mainEl) mainEl.removeAttribute('aria-hidden');
+        if (savedScrollY > 0) {
+          window.scrollTo(0, savedScrollY);
+        }
       };
     } else {
       delete html.dataset.chatOpen;
+      delete html.dataset.chatKb;
       html.style.overflow = '';
-      document.body.style.overflow = '';
+      body.style.overflow = '';
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
       html.style.removeProperty('--vvh');
+      html.style.removeProperty('--vvt');
       if (mainEl) mainEl.removeAttribute('aria-hidden');
     }
   }, [state.isOpen]);
